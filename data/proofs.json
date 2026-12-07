@@ -1,0 +1,757 @@
+[
+  {
+    "id": "subset-transitive", "chapter": 1, "section": "1.2", "technique": "direct",
+    "statement": "Let $A$, $B$ and $C$ be sets. If $A \\subseteq B$ and $B \\subseteq C$, then $A \\subseteq C$.",
+    "steps": [
+      {"text": "Assume that $A \\subseteq B$ and $B \\subseteq C$.", "kind": "assumption"},
+      {"text": "Let $x \\in A$.", "kind": "assumption"},
+      {"text": "Since $A \\subseteq B$, it follows that $x \\in B$.", "kind": "definition", "ref": "subset"},
+      {"text": "Since $B \\subseteq C$, it follows that $x \\in C$.", "kind": "definition", "ref": "subset"},
+      {"text": "Thus every element of $A$ belongs to $C$, so $A \\subseteq C$.", "kind": "conclusion", "ref": "subset"}
+    ],
+    "distractors": ["Let $x \\in C$.", "Since $x \\in C$ and $B \\subseteq C$, we have $x \\in B$."]
+  },
+  {
+    "id": "intersection-in-union", "chapter": 1, "section": "1.3", "technique": "direct",
+    "statement": "For all sets $A$ and $B$, $A \\cap B \\subseteq A \\cup B$.",
+    "steps": [
+      {"text": "Let $x \\in A \\cap B$.", "kind": "assumption"},
+      {"text": "Then $x \\in A$ and $x \\in B$.", "kind": "definition", "ref": "intersection"},
+      {"text": "In particular, $x \\in A$.", "kind": "implication"},
+      {"text": "Hence $x \\in A$ or $x \\in B$, so $x \\in A \\cup B$.", "kind": "definition", "ref": "union"},
+      {"text": "Therefore $A \\cap B \\subseteq A \\cup B$.", "kind": "conclusion", "ref": "subset"}
+    ],
+    "distractors": ["Let $x \\in A \\cup B$."]
+  },
+  {
+    "id": "power-set-subset", "chapter": 1, "section": "1.2", "technique": "direct",
+    "statement": "Let $A$ and $B$ be sets. If $A \\subseteq B$, then $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$.",
+    "steps": [
+      {"text": "Assume that $A \\subseteq B$.", "kind": "assumption"},
+      {"text": "Let $X \\in \\mathcal{P}(A)$.", "kind": "assumption"},
+      {"text": "Then $X \\subseteq A$.", "kind": "definition", "ref": "power-set"},
+      {"text": "Since $X \\subseteq A$ and $A \\subseteq B$, we have $X \\subseteq B$.", "kind": "implication", "ref": "subset"},
+      {"text": "Hence $X \\in \\mathcal{P}(B)$.", "kind": "definition", "ref": "power-set"},
+      {"text": "Therefore $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$.", "kind": "conclusion", "ref": "subset"}
+    ],
+    "distractors": ["Then $X \\in A$.", "Let $X \\in \\mathcal{P}(B)$."]
+  },
+
+  {
+    "id": "contrapositive-equivalence", "chapter": 2, "section": "2.9", "technique": "equivalence",
+    "statement": "For statements $P$ and $Q$, $P \\Rightarrow Q \\equiv (\\sim Q) \\Rightarrow (\\sim P)$.",
+    "steps": [
+      {"text": "Begin with $(\\sim Q) \\Rightarrow (\\sim P)$.", "kind": "assumption"},
+      {"text": "$\\equiv \\sim(\\sim Q) \\vee (\\sim P)$, writing the implication as a disjunction.", "kind": "definition", "ref": "implication-disjunction"},
+      {"text": "$\\equiv Q \\vee (\\sim P)$, by double negation.", "kind": "definition", "ref": "double-negation"},
+      {"text": "$\\equiv (\\sim P) \\vee Q$, by the commutative law.", "kind": "definition", "ref": "commutative-logic"},
+      {"text": "$\\equiv P \\Rightarrow Q$, writing the disjunction as an implication.", "kind": "conclusion", "ref": "implication-disjunction"}
+    ],
+    "distractors": ["$\\equiv (\\sim Q) \\wedge (\\sim P)$, by De Morgan's law."]
+  },
+  {
+    "id": "negated-implication", "chapter": 2, "section": "2.9", "technique": "equivalence",
+    "statement": "For statements $P$ and $Q$, $\\sim(P \\Rightarrow Q) \\equiv P \\wedge (\\sim Q)$.",
+    "steps": [
+      {"text": "Begin with $\\sim(P \\Rightarrow Q)$.", "kind": "assumption"},
+      {"text": "$\\equiv \\sim((\\sim P) \\vee Q)$, writing the implication as a disjunction.", "kind": "definition", "ref": "implication-disjunction"},
+      {"text": "$\\equiv (\\sim(\\sim P)) \\wedge (\\sim Q)$, by De Morgan's law.", "kind": "definition", "ref": "de-morgan-logic"},
+      {"text": "$\\equiv P \\wedge (\\sim Q)$, by double negation.", "kind": "conclusion", "ref": "double-negation"}
+    ],
+    "distractors": ["$\\equiv (\\sim P) \\Rightarrow (\\sim Q)$, by negating both parts.", "$\\equiv (\\sim P) \\vee (\\sim Q)$, by De Morgan's law."]
+  },
+  {
+    "id": "or-in-conclusion", "chapter": 2, "section": "2.9", "technique": "equivalence",
+    "statement": "For statements $P$, $Q$ and $R$, $P \\Rightarrow (Q \\vee R) \\equiv (P \\wedge (\\sim Q)) \\Rightarrow R$.",
+    "steps": [
+      {"text": "Begin with $(P \\wedge (\\sim Q)) \\Rightarrow R$.", "kind": "assumption"},
+      {"text": "$\\equiv \\sim(P \\wedge (\\sim Q)) \\vee R$, writing the implication as a disjunction.", "kind": "definition", "ref": "implication-disjunction"},
+      {"text": "$\\equiv ((\\sim P) \\vee \\sim(\\sim Q)) \\vee R$, by De Morgan's law.", "kind": "definition", "ref": "de-morgan-logic"},
+      {"text": "$\\equiv ((\\sim P) \\vee Q) \\vee R$, by double negation.", "kind": "definition", "ref": "double-negation"},
+      {"text": "$\\equiv (\\sim P) \\vee (Q \\vee R)$, by the associative law.", "kind": "definition", "ref": "associative-logic"},
+      {"text": "$\\equiv P \\Rightarrow (Q \\vee R)$, writing the disjunction as an implication.", "kind": "conclusion", "ref": "implication-disjunction"}
+    ],
+    "distractors": ["$\\equiv ((\\sim P) \\wedge Q) \\vee R$, by De Morgan's law."]
+  },
+  {
+    "id": "negate-quantified", "chapter": 2, "section": "2.10", "technique": "equivalence",
+    "statement": "Write the negation of \"For every odd integer $n$, $n^2 + 1$ is odd\" without using \"not every\".",
+    "steps": [
+      {"text": "The statement has the form $\\forall n \\in S, Q(n)$, where $S$ is the set of odd integers and $Q(n)$ is \"$n^2 + 1$ is odd\".", "kind": "assumption"},
+      {"text": "Its negation is $\\sim(\\forall n \\in S, Q(n)) \\equiv \\exists n \\in S, \\sim Q(n)$.", "kind": "definition", "ref": "negate-universal"},
+      {"text": "Here $\\sim Q(n)$ says \"$n^2 + 1$ is not odd\", that is, \"$n^2 + 1$ is even\".", "kind": "implication"},
+      {"text": "So the negation is: \"There exists an odd integer $n$ such that $n^2 + 1$ is even.\"", "kind": "conclusion"}
+    ],
+    "distractors": ["Its negation is $\\forall n \\in S, \\sim Q(n)$.", "So the negation is: \"For every even integer $n$, $n^2 + 1$ is even.\""]
+  },
+
+  {
+    "id": "odd-3n-plus-7", "chapter": 3, "section": "3.2", "technique": "direct",
+    "statement": "If $n$ is an odd integer, then $3n + 7$ is even.",
+    "steps": [
+      {"text": "Assume that $n$ is an odd integer.", "kind": "assumption"},
+      {"text": "Then $n = 2k + 1$ for some integer $k$.", "kind": "definition", "ref": "odd"},
+      {"text": "So $3n + 7 = 3(2k + 1) + 7 = 6k + 10 = 2(3k + 5)$.", "kind": "implication"},
+      {"text": "Since $3k + 5$ is an integer, $3n + 7$ is even.", "kind": "conclusion", "ref": "even"}
+    ],
+    "distractors": ["Assume that $3n + 7$ is even.", "Then $n = 2k$ for some integer $k$."]
+  },
+  {
+    "id": "odd-times-odd", "chapter": 3, "section": "3.2", "technique": "direct",
+    "statement": "If $x$ and $y$ are odd integers, then $xy$ is odd.",
+    "steps": [
+      {"text": "Assume that $x$ and $y$ are odd integers.", "kind": "assumption"},
+      {"text": "Then $x = 2a + 1$ for some integer $a$.", "kind": "definition", "ref": "odd"},
+      {"text": "Also $y = 2b + 1$ for some integer $b$.", "kind": "definition", "ref": "odd"},
+      {"text": "So $xy = (2a + 1)(2b + 1) = 4ab + 2a + 2b + 1 = 2(2ab + a + b) + 1$.", "kind": "implication"},
+      {"text": "Since $2ab + a + b$ is an integer, $xy$ is odd.", "kind": "conclusion", "ref": "odd"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Then $x = 2a + 1$ and $y = 2a + 1$ for some integer $a$."]
+  },
+  {
+    "id": "even-square", "chapter": 3, "section": "3.2", "technique": "direct",
+    "statement": "If $x$ is an even integer, then $x^2$ is even.",
+    "steps": [
+      {"text": "Assume that $x$ is even.", "kind": "assumption"},
+      {"text": "Then $x = 2a$ for some integer $a$.", "kind": "definition", "ref": "even"},
+      {"text": "So $x^2 = (2a)^2 = 4a^2 = 2(2a^2)$.", "kind": "implication"},
+      {"text": "Since $2a^2$ is an integer, $x^2$ is even.", "kind": "conclusion", "ref": "even"}
+    ],
+    "distractors": ["Assume that $x^2$ is even."]
+  },
+  {
+    "id": "7x-plus-9", "chapter": 3, "section": "3.3", "technique": "contrapositive",
+    "statement": "Let $x \\in \\mathbb{Z}$. If $7x + 9$ is even, then $x$ is odd.",
+    "steps": [
+      {"text": "We prove the contrapositive: if $x$ is even, then $7x + 9$ is odd.", "kind": "assumption", "ref": "contrapositive"},
+      {"text": "Assume that $x$ is even.", "kind": "assumption"},
+      {"text": "Then $x = 2a$ for some integer $a$.", "kind": "definition", "ref": "even"},
+      {"text": "So $7x + 9 = 14a + 9 = 2(7a + 4) + 1$.", "kind": "implication"},
+      {"text": "Since $7a + 4$ is an integer, $7x + 9$ is odd.", "kind": "conclusion", "ref": "odd"}
+    ],
+    "distractors": ["We prove the converse: if $x$ is odd, then $7x + 9$ is even.", "Assume that $7x + 9$ is even."]
+  },
+  {
+    "id": "square-even-then-even", "chapter": 3, "section": "3.3", "technique": "contrapositive",
+    "statement": "Let $n \\in \\mathbb{Z}$. If $n^2$ is even, then $n$ is even.",
+    "steps": [
+      {"text": "Assume that $n$ is odd (the contrapositive).", "kind": "assumption", "ref": "contrapositive"},
+      {"text": "Then $n = 2k + 1$ for some integer $k$.", "kind": "definition", "ref": "odd"},
+      {"text": "So $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.", "kind": "implication"},
+      {"text": "Since $2k^2 + 2k$ is an integer, $n^2$ is odd, which proves the contrapositive.", "kind": "conclusion", "ref": "odd"}
+    ],
+    "distractors": ["Assume that $n^2$ is even.", "Then $n^2 = 2k$ for some integer $k$, so $n = \\sqrt{2k}$."]
+  },
+  {
+    "id": "n2-3n-5-odd", "chapter": 3, "section": "3.4", "technique": "cases",
+    "statement": "If $n \\in \\mathbb{Z}$, then $n^2 + 3n + 5$ is odd.",
+    "steps": [
+      {"text": "Let $n \\in \\mathbb{Z}$. We consider two cases.", "kind": "assumption"},
+      {"text": "Case 1. $n$ is even. Then $n = 2k$ for some integer $k$.", "kind": "definition", "ref": "even"},
+      {"text": "So $n^2 + 3n + 5 = 4k^2 + 6k + 5 = 2(2k^2 + 3k + 2) + 1$, which is odd.", "kind": "implication", "ref": "odd"},
+      {"text": "Case 2. $n$ is odd. Then $n = 2k + 1$ for some integer $k$.", "kind": "definition", "ref": "odd"},
+      {"text": "So $n^2 + 3n + 5 = (4k^2 + 4k + 1) + (6k + 3) + 5 = 2(2k^2 + 5k + 4) + 1$, which is odd.", "kind": "implication", "ref": "odd"},
+      {"text": "In both cases $n^2 + 3n + 5$ is odd.", "kind": "conclusion"}
+    ],
+    "distractors": ["Case 3. $n$ is neither even nor odd."]
+  },
+  {
+    "id": "opposite-parity-sum", "chapter": 3, "section": "3.4", "technique": "cases",
+    "statement": "If $x$ and $y$ are integers of opposite parity, then $x + y$ is odd.",
+    "steps": [
+      {"text": "Assume that $x$ and $y$ are integers of opposite parity.", "kind": "assumption", "ref": "opposite-parity"},
+      {"text": "Without loss of generality, assume $x$ is even and $y$ is odd.", "kind": "assumption", "ref": "wlog"},
+      {"text": "Then $x = 2a$ and $y = 2b + 1$ for some integers $a$ and $b$.", "kind": "definition", "ref": "odd"},
+      {"text": "So $x + y = 2a + 2b + 1 = 2(a + b) + 1$.", "kind": "implication"},
+      {"text": "Since $a + b$ is an integer, $x + y$ is odd.", "kind": "conclusion", "ref": "odd"}
+    ],
+    "distractors": ["Without loss of generality, assume $x$ and $y$ are both odd."]
+  },
+  {
+    "id": "trivial-x2-plus-1", "chapter": 3, "section": "3.1", "technique": "trivial",
+    "statement": "Let $x \\in \\mathbb{R}$. If $x < 0$, then $x^2 + 1 > 0$.",
+    "steps": [
+      {"text": "Let $x \\in \\mathbb{R}$. We show the conclusion is true no matter what.", "kind": "assumption", "ref": "trivial-proof"},
+      {"text": "For every real number $x$, $x^2 \\ge 0$.", "kind": "implication"},
+      {"text": "So $x^2 + 1 \\ge 1 > 0$.", "kind": "implication"},
+      {"text": "Since $x^2 + 1 > 0$ for every real $x$, the implication is true (a trivial proof).", "kind": "conclusion", "ref": "trivial-proof"}
+    ],
+    "distractors": ["Since $x < 0$, we have $x^2 < 0$."]
+  },
+  {
+    "id": "vacuous-quadratic", "chapter": 3, "section": "3.1", "technique": "vacuous",
+    "statement": "Let $x \\in \\mathbb{R}$. If $x^2 - 2x + 2 \\le 0$, then $x^3 \\ge 8$.",
+    "steps": [
+      {"text": "Let $x \\in \\mathbb{R}$.", "kind": "assumption"},
+      {"text": "Observe that $x^2 - 2x + 2 = (x - 1)^2 + 1$.", "kind": "implication"},
+      {"text": "Since $(x - 1)^2 \\ge 0$, we have $x^2 - 2x + 2 \\ge 1 > 0$.", "kind": "implication"},
+      {"text": "Hence the hypothesis $x^2 - 2x + 2 \\le 0$ is false for every real number $x$.", "kind": "implication"},
+      {"text": "Therefore the implication is true (a vacuous proof).", "kind": "conclusion", "ref": "vacuous-proof"}
+    ],
+    "distractors": ["Assume that $x^2 - 2x + 2 \\le 0$, so $x \\ge 2$ and $x^3 \\ge 8$."]
+  },
+
+  {
+    "id": "divides-transitive", "chapter": 4, "section": "4.1", "technique": "direct",
+    "statement": "Let $a$, $b$ and $c$ be integers with $a \\ne 0$ and $b \\ne 0$. If $a \\mid b$ and $b \\mid c$, then $a \\mid c$.",
+    "steps": [
+      {"text": "Assume that $a \\mid b$ and $b \\mid c$.", "kind": "assumption"},
+      {"text": "Then $b = ax$ for some integer $x$.", "kind": "definition", "ref": "divides"},
+      {"text": "And $c = by$ for some integer $y$.", "kind": "definition", "ref": "divides"},
+      {"text": "So $c = by = (ax)y = a(xy)$.", "kind": "implication"},
+      {"text": "Since $xy$ is an integer, $a \\mid c$.", "kind": "conclusion", "ref": "divides"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Then $a = bx$ for some integer $x$.", "Assume that $a \\mid c$."]
+  },
+  {
+    "id": "divides-sum", "chapter": 4, "section": "4.1", "technique": "direct",
+    "statement": "Let $a$, $b$ and $c$ be integers with $a \\ne 0$. If $a \\mid b$ and $a \\mid c$, then $a \\mid (b + c)$.",
+    "steps": [
+      {"text": "Assume that $a \\mid b$ and $a \\mid c$.", "kind": "assumption"},
+      {"text": "Then $b = ax$ for some integer $x$.", "kind": "definition", "ref": "divides"},
+      {"text": "And $c = ay$ for some integer $y$.", "kind": "definition", "ref": "divides"},
+      {"text": "So $b + c = ax + ay = a(x + y)$.", "kind": "implication"},
+      {"text": "Since $x + y$ is an integer, $a \\mid (b + c)$.", "kind": "conclusion", "ref": "divides"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Then $b = ax$ and $c = ax$ for some integer $x$."]
+  },
+  {
+    "id": "2-divides-then-4", "chapter": 4, "section": "4.1", "technique": "direct",
+    "statement": "Let $x \\in \\mathbb{Z}$. If $2 \\mid (x^2 - 1)$, then $4 \\mid (x^2 - 1)$.",
+    "steps": [
+      {"text": "Assume that $2 \\mid (x^2 - 1)$.", "kind": "assumption"},
+      {"text": "Then $x^2 - 1 = 2k$ for some integer $k$, so $x^2 = 2k + 1$ is odd.", "kind": "definition", "ref": "divides"},
+      {"text": "Since $x^2$ is odd, $x$ is odd (if $x$ were even, $x^2$ would be even).", "kind": "implication"},
+      {"text": "So $x = 2a + 1$ for some integer $a$.", "kind": "definition", "ref": "odd"},
+      {"text": "Then $x^2 - 1 = (4a^2 + 4a + 1) - 1 = 4(a^2 + a)$.", "kind": "implication"},
+      {"text": "Since $a^2 + a$ is an integer, $4 \\mid (x^2 - 1)$.", "kind": "conclusion", "ref": "divides"}
+    ],
+    "distractors": ["So $x = 2a$ for some integer $a$."]
+  },
+  {
+    "id": "congruence-add", "chapter": 4, "section": "4.2", "technique": "direct",
+    "statement": "Let $a, b, c, d, n \\in \\mathbb{Z}$ with $n \\ge 2$. If $a \\equiv b \\pmod n$ and $c \\equiv d \\pmod n$, then $a + c \\equiv b + d \\pmod n$.",
+    "steps": [
+      {"text": "Assume that $a \\equiv b \\pmod n$ and $c \\equiv d \\pmod n$.", "kind": "assumption"},
+      {"text": "Then $n \\mid (a - b)$ and $n \\mid (c - d)$.", "kind": "definition", "ref": "congruent-mod"},
+      {"text": "So $a - b = nk$ and $c - d = n\\ell$ for some integers $k$ and $\\ell$.", "kind": "definition", "ref": "divides"},
+      {"text": "Adding, $(a + c) - (b + d) = (a - b) + (c - d) = n(k + \\ell)$.", "kind": "implication"},
+      {"text": "Since $k + \\ell$ is an integer, $n \\mid ((a + c) - (b + d))$, so $a + c \\equiv b + d \\pmod n$.", "kind": "conclusion", "ref": "congruent-mod"}
+    ],
+    "distractors": ["Then $n \\mid (a + b)$ and $n \\mid (c + d)$."]
+  },
+  {
+    "id": "congruence-multiply", "chapter": 4, "section": "4.2", "technique": "direct",
+    "statement": "Let $a, b, c, d, n \\in \\mathbb{Z}$ with $n \\ge 2$. If $a \\equiv b \\pmod n$ and $c \\equiv d \\pmod n$, then $ac \\equiv bd \\pmod n$.",
+    "steps": [
+      {"text": "Assume that $a \\equiv b \\pmod n$ and $c \\equiv d \\pmod n$.", "kind": "assumption"},
+      {"text": "Then $n \\mid (a - b)$ and $n \\mid (c - d)$, so $a = b + nk$ and $c = d + n\\ell$ for some integers $k$ and $\\ell$.", "kind": "definition", "ref": "congruent-mod"},
+      {"text": "So $ac = (b + nk)(d + n\\ell) = bd + bn\\ell + dnk + n^2k\\ell$.", "kind": "implication"},
+      {"text": "Hence $ac - bd = n(b\\ell + dk + nk\\ell)$.", "kind": "implication"},
+      {"text": "Since $b\\ell + dk + nk\\ell$ is an integer, $n \\mid (ac - bd)$, so $ac \\equiv bd \\pmod n$.", "kind": "conclusion", "ref": "congruent-mod"}
+    ],
+    "distractors": ["So $ac - bd = (a - b)(c - d) = n^2k\\ell$."]
+  },
+  {
+    "id": "square-mod-3", "chapter": 4, "section": "4.2", "technique": "cases",
+    "statement": "For every integer $n$, $n^2 \\equiv 0 \\pmod 3$ or $n^2 \\equiv 1 \\pmod 3$.",
+    "steps": [
+      {"text": "Let $n \\in \\mathbb{Z}$. Then $n = 3q$, $n = 3q + 1$ or $n = 3q + 2$ for some integer $q$.", "kind": "definition", "ref": "division-algorithm"},
+      {"text": "Case 1. $n = 3q$. Then $n^2 = 9q^2 = 3(3q^2)$, so $3 \\mid n^2$ and $n^2 \\equiv 0 \\pmod 3$.", "kind": "implication", "ref": "congruent-mod"},
+      {"text": "Case 2. $n = 3q + 1$. Then $n^2 - 1 = 9q^2 + 6q = 3(3q^2 + 2q)$, so $n^2 \\equiv 1 \\pmod 3$.", "kind": "implication", "ref": "congruent-mod"},
+      {"text": "Case 3. $n = 3q + 2$. Then $n^2 - 1 = 9q^2 + 12q + 3 = 3(3q^2 + 4q + 1)$, so $n^2 \\equiv 1 \\pmod 3$.", "kind": "implication", "ref": "congruent-mod"},
+      {"text": "In every case, $n^2 \\equiv 0 \\pmod 3$ or $n^2 \\equiv 1 \\pmod 3$.", "kind": "conclusion"}
+    ],
+    "swappable": [[1, 2, 3]],
+    "distractors": ["Case 3. $n = 3q + 2$. Then $n^2 - 2 = 3(3q^2 + 4q) + 2$, so $n^2 \\equiv 2 \\pmod 3$."]
+  },
+  {
+    "id": "am-gm-squares", "chapter": 4, "section": "4.3", "technique": "direct",
+    "statement": "For all real numbers $x$ and $y$, $x^2 + y^2 \\ge 2xy$.",
+    "steps": [
+      {"text": "Let $x, y \\in \\mathbb{R}$.", "kind": "assumption"},
+      {"text": "The square of every real number is nonnegative, so $(x - y)^2 \\ge 0$.", "kind": "implication"},
+      {"text": "Expanding, $x^2 - 2xy + y^2 \\ge 0$.", "kind": "implication"},
+      {"text": "Adding $2xy$ to both sides gives $x^2 + y^2 \\ge 2xy$.", "kind": "conclusion"}
+    ],
+    "distractors": ["Assume that $x^2 + y^2 \\ge 2xy$, so $(x - y)^2 \\ge 0$."]
+  },
+  {
+    "id": "triangle-inequality", "chapter": 4, "section": "4.3", "technique": "direct",
+    "statement": "For all real numbers $x$ and $y$, $|x + y| \\le |x| + |y|$.",
+    "steps": [
+      {"text": "Let $x, y \\in \\mathbb{R}$.", "kind": "assumption"},
+      {"text": "We know $-|x| \\le x \\le |x|$.", "kind": "definition", "ref": "abs-bounds"},
+      {"text": "We know $-|y| \\le y \\le |y|$.", "kind": "definition", "ref": "abs-bounds"},
+      {"text": "Adding these inequalities, $-(|x| + |y|) \\le x + y \\le |x| + |y|$.", "kind": "implication"},
+      {"text": "Therefore $|x + y| \\le |x| + |y|$.", "kind": "conclusion", "ref": "absolute-value"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Then $|x + y| = |x| + |y|$, since absolute value distributes over sums."]
+  },
+  {
+    "id": "difference-as-intersection", "chapter": 4, "section": "4.4", "technique": "direct",
+    "statement": "For sets $A$ and $B$ in a universal set $U$, $A - B = A \\cap \\overline{B}$.",
+    "steps": [
+      {"text": "First we show $A - B \\subseteq A \\cap \\overline{B}$. Let $x \\in A - B$.", "kind": "assumption"},
+      {"text": "Then $x \\in A$ and $x \\notin B$.", "kind": "definition", "ref": "difference"},
+      {"text": "Since $x \\notin B$, we have $x \\in \\overline{B}$, so $x \\in A \\cap \\overline{B}$.", "kind": "definition", "ref": "complement"},
+      {"text": "Next we show $A \\cap \\overline{B} \\subseteq A - B$. Let $x \\in A \\cap \\overline{B}$.", "kind": "assumption"},
+      {"text": "Then $x \\in A$ and $x \\in \\overline{B}$, so $x \\notin B$.", "kind": "definition", "ref": "complement"},
+      {"text": "Hence $x \\in A - B$.", "kind": "definition", "ref": "difference"},
+      {"text": "Since each set is a subset of the other, $A - B = A \\cap \\overline{B}$.", "kind": "conclusion", "ref": "set-equality"}
+    ],
+    "distractors": ["Then $x \\in A$ and $x \\in B$."]
+  },
+  {
+    "id": "de-morgan-union", "chapter": 4, "section": "4.5", "technique": "direct",
+    "statement": "For sets $A$ and $B$, $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$.",
+    "steps": [
+      {"text": "First let $x \\in \\overline{A \\cup B}$. Then $x \\notin A \\cup B$.", "kind": "definition", "ref": "complement"},
+      {"text": "So $x \\notin A$ and $x \\notin B$, that is, $x \\in \\overline{A}$ and $x \\in \\overline{B}$.", "kind": "definition", "ref": "union"},
+      {"text": "Thus $x \\in \\overline{A} \\cap \\overline{B}$, so $\\overline{A \\cup B} \\subseteq \\overline{A} \\cap \\overline{B}$.", "kind": "implication", "ref": "intersection"},
+      {"text": "Next let $x \\in \\overline{A} \\cap \\overline{B}$. Then $x \\notin A$ and $x \\notin B$.", "kind": "definition", "ref": "intersection"},
+      {"text": "So $x \\notin A \\cup B$, that is, $x \\in \\overline{A \\cup B}$. Thus $\\overline{A} \\cap \\overline{B} \\subseteq \\overline{A \\cup B}$.", "kind": "implication", "ref": "complement"},
+      {"text": "Therefore $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$.", "kind": "conclusion", "ref": "set-equality"}
+    ],
+    "distractors": ["So $x \\notin A$ or $x \\notin B$, that is, $x \\in \\overline{A} \\cup \\overline{B}$."]
+  },
+  {
+    "id": "product-subsets", "chapter": 4, "section": "4.6", "technique": "direct",
+    "statement": "Let $A$, $B$, $C$, $D$ be sets. If $A \\subseteq C$ and $B \\subseteq D$, then $A \\times B \\subseteq C \\times D$.",
+    "steps": [
+      {"text": "Assume that $A \\subseteq C$ and $B \\subseteq D$.", "kind": "assumption"},
+      {"text": "Let $(x, y) \\in A \\times B$. Then $x \\in A$ and $y \\in B$.", "kind": "definition", "ref": "cartesian-product"},
+      {"text": "Since $A \\subseteq C$, $x \\in C$.", "kind": "definition", "ref": "subset"},
+      {"text": "Since $B \\subseteq D$, $y \\in D$.", "kind": "definition", "ref": "subset"},
+      {"text": "So $(x, y) \\in C \\times D$, and therefore $A \\times B \\subseteq C \\times D$.", "kind": "conclusion", "ref": "cartesian-product"}
+    ],
+    "swappable": [[2, 3]],
+    "distractors": ["Let $(x, y) \\in C \\times D$."]
+  },
+
+  {
+    "id": "euler-polynomial", "chapter": 5, "section": "5.1", "technique": "counterexample",
+    "statement": "Disprove: for every positive integer $n$, $n^2 + n + 41$ is prime.",
+    "steps": [
+      {"text": "Consider $n = 40$.", "kind": "assumption", "ref": "counterexample"},
+      {"text": "Then $n^2 + n + 41 = 1600 + 40 + 41 = 1681$.", "kind": "implication"},
+      {"text": "But $1681 = 41^2$, so $1681$ is not prime.", "kind": "implication", "ref": "prime"},
+      {"text": "Thus $n = 40$ is a counterexample, and the statement is false.", "kind": "conclusion", "ref": "counterexample"}
+    ],
+    "distractors": ["Since $n^2 + n + 41$ is prime for $n = 1, 2, \\ldots, 10$, the statement is true."]
+  },
+  {
+    "id": "sqrt2-irrational", "chapter": 5, "section": "5.2", "technique": "contradiction",
+    "statement": "The real number $\\sqrt{2}$ is irrational.",
+    "steps": [
+      {"text": "Assume, to the contrary, that $\\sqrt{2}$ is rational.", "kind": "assumption", "ref": "proof-contradiction"},
+      {"text": "Then $\\sqrt{2} = a/b$ for integers $a$ and $b \\ne 0$, where $a/b$ is in lowest terms.", "kind": "definition", "ref": "lowest-terms"},
+      {"text": "Squaring, $2 = a^2/b^2$, so $a^2 = 2b^2$. Thus $a^2$ is even, and so $a$ is even.", "kind": "implication", "ref": "even"},
+      {"text": "Write $a = 2c$ for some integer $c$. Then $4c^2 = 2b^2$, so $b^2 = 2c^2$.", "kind": "definition", "ref": "even"},
+      {"text": "Thus $b^2$ is even, and so $b$ is even.", "kind": "implication"},
+      {"text": "So $a$ and $b$ are both even, contradicting that $a/b$ is in lowest terms. Hence $\\sqrt{2}$ is irrational.", "kind": "conclusion", "ref": "irrational"}
+    ],
+    "distractors": ["Assume that $\\sqrt{2}$ is irrational.", "Thus $a^2$ is even, and so $a$ is odd."]
+  },
+  {
+    "id": "no-largest-even", "chapter": 5, "section": "5.2", "technique": "contradiction",
+    "statement": "There is no largest even integer.",
+    "steps": [
+      {"text": "Assume, to the contrary, that there is a largest even integer $N$.", "kind": "assumption", "ref": "proof-contradiction"},
+      {"text": "Then $N = 2k$ for some integer $k$.", "kind": "definition", "ref": "even"},
+      {"text": "So $N + 2 = 2(k + 1)$, which is even since $k + 1$ is an integer.", "kind": "implication", "ref": "even"},
+      {"text": "But $N + 2 > N$, contradicting that $N$ is the largest even integer.", "kind": "conclusion"}
+    ],
+    "distractors": ["Then $N + 1$ is even and larger than $N$."]
+  },
+  {
+    "id": "rational-plus-irrational", "chapter": 5, "section": "5.2", "technique": "contradiction",
+    "statement": "The sum of a rational number and an irrational number is irrational.",
+    "steps": [
+      {"text": "Let $a$ be rational and $b$ irrational, and assume, to the contrary, that $a + b$ is rational.", "kind": "assumption", "ref": "proof-contradiction"},
+      {"text": "Then $a = p/q$ and $a + b = r/s$ for integers $p, q, r, s$ with $q, s \\ne 0$.", "kind": "definition", "ref": "rational"},
+      {"text": "So $b = (a + b) - a = \\dfrac{r}{s} - \\dfrac{p}{q} = \\dfrac{rq - ps}{sq}$.", "kind": "implication"},
+      {"text": "Since $rq - ps$ and $sq$ are integers with $sq \\ne 0$, $b$ is rational.", "kind": "definition", "ref": "rational"},
+      {"text": "This contradicts that $b$ is irrational, so $a + b$ is irrational.", "kind": "conclusion", "ref": "irrational"}
+    ],
+    "distractors": ["Then $b = p/q$ for integers $p$ and $q \\ne 0$."]
+  },
+  {
+    "id": "2a-plus-4b", "chapter": 5, "section": "5.5", "technique": "contradiction",
+    "statement": "There do not exist integers $a$ and $b$ such that $2a + 4b = 1$.",
+    "steps": [
+      {"text": "Assume, to the contrary, that there exist integers $a$ and $b$ with $2a + 4b = 1$.", "kind": "assumption", "ref": "proof-contradiction"},
+      {"text": "Then $1 = 2a + 4b = 2(a + 2b)$.", "kind": "implication"},
+      {"text": "Since $a + 2b$ is an integer, $1$ is even.", "kind": "definition", "ref": "even"},
+      {"text": "This is a contradiction, since $1$ is odd. So no such integers exist.", "kind": "conclusion"}
+    ],
+    "distractors": ["Let $a = 1$ and $b = 0$; then $2a + 4b = 2 \\ne 1$, so no such integers exist."]
+  },
+  {
+    "id": "no-smallest-positive-real", "chapter": 5, "section": "5.5", "technique": "contradiction",
+    "statement": "There is no smallest positive real number.",
+    "steps": [
+      {"text": "Assume, to the contrary, that $r$ is the smallest positive real number.", "kind": "assumption", "ref": "proof-contradiction"},
+      {"text": "Consider the real number $r/2$.", "kind": "implication"},
+      {"text": "Since $r > 0$, we have $0 < r/2 < r$.", "kind": "implication"},
+      {"text": "So $r/2$ is a positive real number smaller than $r$, a contradiction.", "kind": "conclusion"}
+    ],
+    "distractors": ["Consider the real number $r - 1$."]
+  },
+  {
+    "id": "taxicab-1729", "chapter": 5, "section": "5.4", "technique": "existence",
+    "statement": "There exists a positive integer that can be written as the sum of the cubes of two positive integers in two different ways.",
+    "steps": [
+      {"text": "Consider the integer $1729$.", "kind": "assumption", "ref": "constructive-proof"},
+      {"text": "Note that $1^3 + 12^3 = 1 + 1728 = 1729$.", "kind": "implication"},
+      {"text": "Also $9^3 + 10^3 = 729 + 1000 = 1729$.", "kind": "implication"},
+      {"text": "These are two different ways, so such an integer exists.", "kind": "conclusion", "ref": "existence-proof"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Assume every positive integer can be written as a sum of two cubes in at most one way."]
+  },
+  {
+    "id": "ivt-quintic", "chapter": 5, "section": "5.4", "technique": "existence",
+    "statement": "The equation $x^5 + 2x - 5 = 0$ has a real solution between $1$ and $2$.",
+    "steps": [
+      {"text": "Let $f(x) = x^5 + 2x - 5$, which is a polynomial and so is continuous on $[1, 2]$.", "kind": "assumption"},
+      {"text": "We have $f(1) = 1 + 2 - 5 = -2 < 0$.", "kind": "implication"},
+      {"text": "We have $f(2) = 32 + 4 - 5 = 31 > 0$.", "kind": "implication"},
+      {"text": "By the Intermediate Value Theorem, $f(c) = 0$ for some $c \\in (1, 2)$, so the equation has a solution between $1$ and $2$.", "kind": "conclusion", "ref": "ivt"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Solving, $x = 1.5$ is a solution, since $1.5^5 + 3 - 5 = 0$."]
+  },
+  {
+    "id": "irrational-power", "chapter": 5, "section": "5.4", "technique": "existence",
+    "statement": "There exist irrational numbers $a$ and $b$ such that $a^b$ is rational.",
+    "steps": [
+      {"text": "Consider the real number $\\sqrt{2}^{\\sqrt{2}}$. It is either rational or irrational.", "kind": "assumption", "ref": "nonconstructive-proof"},
+      {"text": "Case 1. $\\sqrt{2}^{\\sqrt{2}}$ is rational. Then take $a = b = \\sqrt{2}$, which are irrational.", "kind": "implication"},
+      {"text": "Case 2. $\\sqrt{2}^{\\sqrt{2}}$ is irrational. Then take $a = \\sqrt{2}^{\\sqrt{2}}$ and $b = \\sqrt{2}$.", "kind": "implication"},
+      {"text": "In Case 2, $a^b = (\\sqrt{2}^{\\sqrt{2}})^{\\sqrt{2}} = \\sqrt{2}^{2} = 2$, which is rational.", "kind": "implication"},
+      {"text": "In either case, irrational $a$ and $b$ with $a^b$ rational exist.", "kind": "conclusion", "ref": "nonconstructive-proof"}
+    ],
+    "distractors": ["Since $\\sqrt{2}^{\\sqrt{2}}$ is rational, take $a = b = \\sqrt{2}$."]
+  },
+  {
+    "id": "unique-solution", "chapter": 5, "section": "5.4", "technique": "existence",
+    "statement": "The equation $3x + 5 = 11$ has a unique real solution.",
+    "steps": [
+      {"text": "Existence: $x = 2$ is a solution, since $3(2) + 5 = 11$.", "kind": "implication", "ref": "constructive-proof"},
+      {"text": "Uniqueness: suppose $s$ and $t$ are both solutions, so $3s + 5 = 11$ and $3t + 5 = 11$.", "kind": "assumption", "ref": "uniqueness"},
+      {"text": "Then $3s + 5 = 3t + 5$, so $3s = 3t$.", "kind": "implication"},
+      {"text": "Dividing by $3$, $s = t$. So the solution is unique.", "kind": "conclusion", "ref": "uniqueness"}
+    ],
+    "distractors": ["Uniqueness: since $x = 2$ works, no other number can work."]
+  },
+
+  {
+    "id": "sum-first-n", "chapter": 6, "section": "6.1", "technique": "induction",
+    "statement": "For every positive integer $n$, $1 + 2 + \\cdots + n = \\dfrac{n(n+1)}{2}$.",
+    "steps": [
+      {"text": "Base step: for $n = 1$, the left side is $1$ and the right side is $\\frac{1 \\cdot 2}{2} = 1$, so the formula holds.", "kind": "implication", "ref": "base-case"},
+      {"text": "Assume that $1 + 2 + \\cdots + k = \\frac{k(k+1)}{2}$ for some positive integer $k$.", "kind": "assumption", "ref": "inductive-hypothesis"},
+      {"text": "We show that $1 + 2 + \\cdots + (k+1) = \\frac{(k+1)(k+2)}{2}$.", "kind": "implication", "ref": "inductive-step"},
+      {"text": "By the inductive hypothesis, $1 + 2 + \\cdots + k + (k+1) = \\frac{k(k+1)}{2} + (k+1)$.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "And $\\frac{k(k+1)}{2} + (k+1) = \\frac{k(k+1) + 2(k+1)}{2} = \\frac{(k+1)(k+2)}{2}$.", "kind": "implication"},
+      {"text": "By the Principle of Mathematical Induction, the formula holds for every positive integer $n$.", "kind": "conclusion", "ref": "pmi"}
+    ],
+    "distractors": ["Assume that $1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$ for every positive integer $n$."]
+  },
+  {
+    "id": "sum-odd", "chapter": 6, "section": "6.1", "technique": "induction",
+    "statement": "For every positive integer $n$, $1 + 3 + 5 + \\cdots + (2n - 1) = n^2$.",
+    "steps": [
+      {"text": "Base step: for $n = 1$, both sides equal $1$.", "kind": "implication", "ref": "base-case"},
+      {"text": "Assume that $1 + 3 + \\cdots + (2k - 1) = k^2$ for some positive integer $k$.", "kind": "assumption", "ref": "inductive-hypothesis"},
+      {"text": "Then $1 + 3 + \\cdots + (2k - 1) + (2k + 1) = k^2 + (2k + 1)$.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "And $k^2 + 2k + 1 = (k + 1)^2$, so the formula holds for $k + 1$.", "kind": "implication"},
+      {"text": "By the Principle of Mathematical Induction, the formula holds for every positive integer $n$.", "kind": "conclusion", "ref": "pmi"}
+    ],
+    "distractors": ["Then $1 + 3 + \\cdots + (2k + 1) = k^2 + (2k - 1)$."]
+  },
+  {
+    "id": "6-divides-7n-minus-1", "chapter": 6, "section": "6.1", "technique": "induction",
+    "statement": "For every positive integer $n$, $6 \\mid (7^n - 1)$.",
+    "steps": [
+      {"text": "Base step: for $n = 1$, $7^1 - 1 = 6$ and $6 \\mid 6$.", "kind": "implication", "ref": "base-case"},
+      {"text": "Assume that $6 \\mid (7^k - 1)$ for some positive integer $k$.", "kind": "assumption", "ref": "inductive-hypothesis"},
+      {"text": "Then $7^k - 1 = 6a$ for some integer $a$, so $7^k = 6a + 1$.", "kind": "definition", "ref": "divides"},
+      {"text": "So $7^{k+1} - 1 = 7 \\cdot 7^k - 1 = 7(6a + 1) - 1 = 42a + 6 = 6(7a + 1)$.", "kind": "implication"},
+      {"text": "Since $7a + 1$ is an integer, $6 \\mid (7^{k+1} - 1)$. By the Principle of Mathematical Induction, $6 \\mid (7^n - 1)$ for every $n \\in \\mathbb{N}$.", "kind": "conclusion", "ref": "pmi"}
+    ],
+    "distractors": ["So $7^{k+1} - 1 = 7^k \\cdot 7 - 7 = 7(7^k - 1)$."]
+  },
+  {
+    "id": "2n-greater-n", "chapter": 6, "section": "6.1", "technique": "induction",
+    "statement": "For every positive integer $n$, $2^n > n$.",
+    "steps": [
+      {"text": "Base step: for $n = 1$, $2^1 = 2 > 1$.", "kind": "implication", "ref": "base-case"},
+      {"text": "Assume that $2^k > k$ for some positive integer $k$.", "kind": "assumption", "ref": "inductive-hypothesis"},
+      {"text": "Then $2^{k+1} = 2 \\cdot 2^k > 2k$.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "Since $k \\ge 1$, $2k = k + k \\ge k + 1$, so $2^{k+1} > k + 1$.", "kind": "implication"},
+      {"text": "By the Principle of Mathematical Induction, $2^n > n$ for every positive integer $n$.", "kind": "conclusion", "ref": "pmi"}
+    ],
+    "distractors": ["Then $2^{k+1} = 2^k + 1 > k + 1$."]
+  },
+  {
+    "id": "2n-greater-n-squared", "chapter": 6, "section": "6.2", "technique": "induction",
+    "statement": "For every integer $n \\ge 5$, $2^n > n^2$.",
+    "steps": [
+      {"text": "Base step: for $n = 5$, $2^5 = 32 > 25 = 5^2$.", "kind": "implication", "ref": "base-case"},
+      {"text": "Assume that $2^k > k^2$ for some integer $k \\ge 5$.", "kind": "assumption", "ref": "inductive-hypothesis"},
+      {"text": "Then $2^{k+1} = 2 \\cdot 2^k > 2k^2 = k^2 + k^2$.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "Since $k \\ge 5$, $k^2 \\ge 5k = 2k + 3k > 2k + 1$, so $k^2 + k^2 > k^2 + 2k + 1 = (k + 1)^2$.", "kind": "implication"},
+      {"text": "Thus $2^{k+1} > (k+1)^2$. By the Principle of Mathematical Induction, $2^n > n^2$ for every integer $n \\ge 5$.", "kind": "conclusion", "ref": "generalized-pmi"}
+    ],
+    "distractors": ["Base step: for $n = 1$, $2^1 = 2 > 1 = 1^2$."]
+  },
+  {
+    "id": "min-counterexample-4n", "chapter": 6, "section": "6.3", "technique": "minimum-counterexample",
+    "statement": "For every positive integer $n$, $3 \\mid (2^{2n} - 1)$.",
+    "steps": [
+      {"text": "Assume, to the contrary, that there are positive integers $n$ with $3 \\nmid (2^{2n} - 1)$. Let $m$ be the smallest such integer.", "kind": "assumption", "ref": "minimum-counterexample"},
+      {"text": "Since $2^2 - 1 = 3$ and $3 \\mid 3$, we have $m \\ne 1$, so $m \\ge 2$.", "kind": "implication"},
+      {"text": "Then $m - 1$ is a positive integer smaller than $m$, so $3 \\mid (2^{2(m-1)} - 1)$.", "kind": "implication", "ref": "well-ordering"},
+      {"text": "So $2^{2m-2} - 1 = 3k$ for some integer $k$, that is, $2^{2m-2} = 3k + 1$.", "kind": "definition", "ref": "divides"},
+      {"text": "Then $2^{2m} - 1 = 4 \\cdot 2^{2m-2} - 1 = 4(3k + 1) - 1 = 3(4k + 1)$.", "kind": "implication"},
+      {"text": "So $3 \\mid (2^{2m} - 1)$, contradicting the choice of $m$. Hence the result holds for every $n$.", "kind": "conclusion", "ref": "minimum-counterexample"}
+    ],
+    "distractors": ["Let $m$ be the largest positive integer with $3 \\nmid (2^{2m} - 1)$."]
+  },
+  {
+    "id": "prime-factorization", "chapter": 6, "section": "6.4", "technique": "strong-induction",
+    "statement": "Every integer $n \\ge 2$ is prime or a product of primes.",
+    "steps": [
+      {"text": "Base step: $2$ is prime.", "kind": "implication", "ref": "base-case"},
+      {"text": "For some integer $k \\ge 2$, assume every integer $i$ with $2 \\le i \\le k$ is prime or a product of primes.", "kind": "assumption", "ref": "strong-pmi"},
+      {"text": "Consider $k + 1$. If $k + 1$ is prime, we are done.", "kind": "implication", "ref": "prime"},
+      {"text": "Otherwise $k + 1 = ab$ for integers $a$ and $b$ with $2 \\le a, b \\le k$.", "kind": "implication", "ref": "prime"},
+      {"text": "By the inductive hypothesis, $a$ and $b$ are each prime or a product of primes, so $k + 1 = ab$ is a product of primes.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "By the Strong Principle of Mathematical Induction, every integer $n \\ge 2$ is prime or a product of primes.", "kind": "conclusion", "ref": "strong-pmi"}
+    ],
+    "distractors": ["Assume only that $k$ is prime or a product of primes; then so is $k + 1$."]
+  },
+  {
+    "id": "recursive-2n-minus-1", "chapter": 6, "section": "6.4", "technique": "strong-induction",
+    "statement": "Let $a_1 = 1$, $a_2 = 3$, and $a_n = 2a_{n-1} - a_{n-2}$ for $n \\ge 3$. Then $a_n = 2n - 1$ for every $n \\in \\mathbb{N}$.",
+    "steps": [
+      {"text": "Base step: $a_1 = 1 = 2(1) - 1$ and $a_2 = 3 = 2(2) - 1$.", "kind": "implication", "ref": "base-case"},
+      {"text": "For some integer $k \\ge 2$, assume $a_i = 2i - 1$ for every $i$ with $1 \\le i \\le k$.", "kind": "assumption", "ref": "strong-pmi"},
+      {"text": "Since $k + 1 \\ge 3$, $a_{k+1} = 2a_k - a_{k-1}$.", "kind": "definition", "ref": "recursive-sequence"},
+      {"text": "By the inductive hypothesis, $a_{k+1} = 2(2k - 1) - (2k - 3) = 2k + 1 = 2(k+1) - 1$.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "By the Strong Principle of Mathematical Induction, $a_n = 2n - 1$ for every $n \\in \\mathbb{N}$.", "kind": "conclusion", "ref": "strong-pmi"}
+    ],
+    "distractors": ["Base step: $a_1 = 1 = 2(1) - 1$ only."]
+  },
+  {
+    "id": "postage-3-5", "chapter": 6, "section": "6.4", "technique": "strong-induction",
+    "statement": "Every integer $n \\ge 8$ can be written as $3a + 5b$ for some nonnegative integers $a$ and $b$.",
+    "steps": [
+      {"text": "Base step: $8 = 3 + 5$, $9 = 3 \\cdot 3$ and $10 = 5 \\cdot 2$.", "kind": "implication", "ref": "base-case"},
+      {"text": "For some integer $k \\ge 10$, assume every integer $i$ with $8 \\le i \\le k$ can be written as $3a + 5b$.", "kind": "assumption", "ref": "strong-pmi"},
+      {"text": "Since $k \\ge 10$, $8 \\le k - 2 \\le k$, so $k - 2 = 3a + 5b$ for some nonnegative integers $a$ and $b$.", "kind": "implication", "ref": "inductive-hypothesis"},
+      {"text": "Then $k + 1 = (k - 2) + 3 = 3(a + 1) + 5b$.", "kind": "implication"},
+      {"text": "By the Strong Principle of Mathematical Induction, every integer $n \\ge 8$ can be written in this form.", "kind": "conclusion", "ref": "strong-pmi"}
+    ],
+    "distractors": ["Since $k = 3a + 5b$, $k + 1 = 3a + 5b + 1$."]
+  },
+
+  {
+    "id": "congruence-equivalence", "chapter": 9, "section": "9.5", "technique": "direct",
+    "statement": "For an integer $n \\ge 2$, congruence modulo $n$ is an equivalence relation on $\\mathbb{Z}$.",
+    "steps": [
+      {"text": "Reflexive: for $a \\in \\mathbb{Z}$, $a - a = 0 = n \\cdot 0$, so $n \\mid (a - a)$ and $a \\equiv a \\pmod n$.", "kind": "definition", "ref": "reflexive"},
+      {"text": "Symmetric: assume $a \\equiv b \\pmod n$. Then $a - b = nk$ for some integer $k$.", "kind": "assumption", "ref": "congruent-mod"},
+      {"text": "So $b - a = n(-k)$, and since $-k$ is an integer, $b \\equiv a \\pmod n$.", "kind": "implication", "ref": "symmetric"},
+      {"text": "Transitive: assume $a \\equiv b \\pmod n$ and $b \\equiv c \\pmod n$. Then $a - b = nk$ and $b - c = n\\ell$ for integers $k, \\ell$.", "kind": "assumption", "ref": "congruent-mod"},
+      {"text": "Adding, $a - c = (a - b) + (b - c) = n(k + \\ell)$, so $a \\equiv c \\pmod n$.", "kind": "implication", "ref": "transitive"},
+      {"text": "Since it is reflexive, symmetric and transitive, congruence modulo $n$ is an equivalence relation.", "kind": "conclusion", "ref": "equivalence-relation"}
+    ],
+    "distractors": ["Transitive: assume $a \\equiv b \\pmod n$. Then $b \\equiv a \\pmod n$."]
+  },
+  {
+    "id": "sum-even-relation", "chapter": 9, "section": "9.3", "technique": "direct",
+    "statement": "The relation $R$ on $\\mathbb{Z}$ defined by $a \\, R \\, b$ if $a + b$ is even is an equivalence relation.",
+    "steps": [
+      {"text": "Reflexive: for $a \\in \\mathbb{Z}$, $a + a = 2a$ is even, so $a \\, R \\, a$.", "kind": "definition", "ref": "reflexive"},
+      {"text": "Symmetric: if $a \\, R \\, b$, then $a + b$ is even; since $b + a = a + b$, $b \\, R \\, a$.", "kind": "definition", "ref": "symmetric"},
+      {"text": "Transitive: assume $a \\, R \\, b$ and $b \\, R \\, c$, so $a + b = 2k$ and $b + c = 2\\ell$ for integers $k, \\ell$.", "kind": "assumption", "ref": "even"},
+      {"text": "Adding, $a + 2b + c = 2k + 2\\ell$, so $a + c = 2(k + \\ell - b)$, which is even. Thus $a \\, R \\, c$.", "kind": "implication", "ref": "transitive"},
+      {"text": "Therefore $R$ is an equivalence relation.", "kind": "conclusion", "ref": "equivalence-relation"}
+    ],
+    "distractors": ["Transitive: since $a + c$ is even for all integers $a$ and $c$, $a \\, R \\, c$."]
+  },
+  {
+    "id": "difference-integer-relation", "chapter": 9, "section": "9.3", "technique": "direct",
+    "statement": "The relation $R$ on $\\mathbb{R}$ defined by $x \\, R \\, y$ if $x - y \\in \\mathbb{Z}$ is an equivalence relation.",
+    "steps": [
+      {"text": "Reflexive: for $x \\in \\mathbb{R}$, $x - x = 0 \\in \\mathbb{Z}$, so $x \\, R \\, x$.", "kind": "definition", "ref": "reflexive"},
+      {"text": "Symmetric: if $x \\, R \\, y$, then $x - y \\in \\mathbb{Z}$, so $y - x = -(x - y) \\in \\mathbb{Z}$ and $y \\, R \\, x$.", "kind": "definition", "ref": "symmetric"},
+      {"text": "Transitive: if $x \\, R \\, y$ and $y \\, R \\, z$, then $x - y \\in \\mathbb{Z}$ and $y - z \\in \\mathbb{Z}$.", "kind": "assumption", "ref": "transitive"},
+      {"text": "So $x - z = (x - y) + (y - z)$ is a sum of integers, hence an integer, and $x \\, R \\, z$.", "kind": "implication"},
+      {"text": "Therefore $R$ is an equivalence relation.", "kind": "conclusion", "ref": "equivalence-relation"}
+    ],
+    "distractors": ["Symmetric: if $x \\, R \\, y$, then $x = y$, so $y \\, R \\, x$."]
+  },
+  {
+    "id": "class-equal-iff-related", "chapter": 9, "section": "9.4", "technique": "biconditional",
+    "statement": "Let $R$ be an equivalence relation on $A$ and $a, b \\in A$. Then $[a] = [b]$ if and only if $a \\, R \\, b$.",
+    "steps": [
+      {"text": "($\\Rightarrow$) Assume $[a] = [b]$. Since $R$ is reflexive, $a \\, R \\, a$, so $a \\in [a] = [b]$. Thus $a \\, R \\, b$.", "kind": "definition", "ref": "equivalence-class"},
+      {"text": "($\\Leftarrow$) Assume $a \\, R \\, b$. First let $x \\in [a]$, so $x \\, R \\, a$.", "kind": "assumption", "ref": "equivalence-class"},
+      {"text": "Since $x \\, R \\, a$ and $a \\, R \\, b$, transitivity gives $x \\, R \\, b$, so $x \\in [b]$. Thus $[a] \\subseteq [b]$.", "kind": "implication", "ref": "transitive"},
+      {"text": "Next let $x \\in [b]$, so $x \\, R \\, b$. By symmetry, $b \\, R \\, a$.", "kind": "implication", "ref": "symmetric"},
+      {"text": "By transitivity, $x \\, R \\, a$, so $x \\in [a]$. Thus $[b] \\subseteq [a]$.", "kind": "implication", "ref": "transitive"},
+      {"text": "Hence $[a] = [b]$, which completes the proof.", "kind": "conclusion", "ref": "set-equality"}
+    ],
+    "distractors": ["($\\Leftarrow$) Assume $a \\, R \\, b$. Then $a = b$, so $[a] = [b]$."]
+  },
+  {
+    "id": "classes-overlap-equal", "chapter": 9, "section": "9.4", "technique": "direct",
+    "statement": "Let $R$ be an equivalence relation on $A$ and $a, b \\in A$. If $[a] \\cap [b] \\ne \\emptyset$, then $[a] = [b]$.",
+    "steps": [
+      {"text": "Assume $[a] \\cap [b] \\ne \\emptyset$. Then there is some $c \\in [a] \\cap [b]$.", "kind": "assumption"},
+      {"text": "So $c \\, R \\, a$ and $c \\, R \\, b$.", "kind": "definition", "ref": "equivalence-class"},
+      {"text": "By symmetry, $a \\, R \\, c$.", "kind": "implication", "ref": "symmetric"},
+      {"text": "Since $a \\, R \\, c$ and $c \\, R \\, b$, transitivity gives $a \\, R \\, b$.", "kind": "implication", "ref": "transitive"},
+      {"text": "Therefore $[a] = [b]$.", "kind": "conclusion", "ref": "class-equality"}
+    ],
+    "distractors": ["By reflexivity, $c \\, R \\, c$, so $a = b$."]
+  },
+  {
+    "id": "not-transitive-distance", "chapter": 9, "section": "9.2", "technique": "counterexample",
+    "statement": "The relation $R$ on $\\mathbb{Z}$ defined by $a \\, R \\, b$ if $|a - b| \\le 1$ is not an equivalence relation.",
+    "steps": [
+      {"text": "We show $R$ is not transitive.", "kind": "assumption", "ref": "transitive"},
+      {"text": "Since $|0 - 1| = 1 \\le 1$, we have $0 \\, R \\, 1$.", "kind": "implication"},
+      {"text": "Since $|1 - 2| = 1 \\le 1$, we have $1 \\, R \\, 2$.", "kind": "implication"},
+      {"text": "But $|0 - 2| = 2 > 1$, so $0$ is not related to $2$.", "kind": "implication"},
+      {"text": "So $R$ is not transitive, and hence not an equivalence relation.", "kind": "conclusion", "ref": "equivalence-relation"}
+    ],
+    "swappable": [[1, 2]],
+    "distractors": ["Since $|0 - 0| = 0 \\le 1$, $R$ is not reflexive."]
+  },
+  {
+    "id": "zn-addition-well-defined", "chapter": 9, "section": "9.6", "technique": "direct",
+    "statement": "Addition in $\\mathbb{Z}_n$ is well-defined: if $[a] = [b]$ and $[c] = [d]$, then $[a + c] = [b + d]$.",
+    "steps": [
+      {"text": "Assume $[a] = [b]$ and $[c] = [d]$ in $\\mathbb{Z}_n$.", "kind": "assumption"},
+      {"text": "Then $a \\equiv b \\pmod n$ and $c \\equiv d \\pmod n$.", "kind": "definition", "ref": "class-equality"},
+      {"text": "So $a - b = nk$ and $c - d = n\\ell$ for some integers $k$ and $\\ell$.", "kind": "definition", "ref": "congruent-mod"},
+      {"text": "Then $(a + c) - (b + d) = n(k + \\ell)$, so $a + c \\equiv b + d \\pmod n$.", "kind": "implication", "ref": "congruent-mod"},
+      {"text": "Therefore $[a + c] = [b + d]$.", "kind": "conclusion", "ref": "class-equality"}
+    ],
+    "distractors": ["Then $a = b$ and $c = d$, so $a + c = b + d$."]
+  },
+
+  {
+    "id": "linear-bijection", "chapter": 10, "section": "10.4", "technique": "direct",
+    "statement": "The function $f : \\mathbb{R} \\to \\mathbb{R}$ defined by $f(x) = 3x - 5$ is bijective.",
+    "steps": [
+      {"text": "One-to-one: assume $f(a) = f(b)$ for $a, b \\in \\mathbb{R}$.", "kind": "assumption", "ref": "one-to-one"},
+      {"text": "Then $3a - 5 = 3b - 5$, so $3a = 3b$ and $a = b$. Thus $f$ is one-to-one.", "kind": "implication", "ref": "one-to-one"},
+      {"text": "Onto: let $r \\in \\mathbb{R}$, and consider $x = \\frac{r + 5}{3} \\in \\mathbb{R}$.", "kind": "assumption", "ref": "onto"},
+      {"text": "Then $f(x) = 3 \\cdot \\frac{r + 5}{3} - 5 = r$. Thus $f$ is onto.", "kind": "implication", "ref": "onto"},
+      {"text": "Since $f$ is one-to-one and onto, $f$ is bijective.", "kind": "conclusion", "ref": "bijective"}
+    ],
+    "distractors": ["One-to-one: assume $a = b$. Then $f(a) = f(b)$.", "Onto: let $x \\in \\mathbb{R}$; then $f(x) \\in \\mathbb{R}$."]
+  },
+  {
+    "id": "rational-one-to-one", "chapter": 10, "section": "10.3", "technique": "direct",
+    "statement": "The function $f : \\mathbb{R} - \\{1\\} \\to \\mathbb{R}$ defined by $f(x) = \\dfrac{x}{x - 1}$ is one-to-one.",
+    "steps": [
+      {"text": "Assume $f(a) = f(b)$ for $a, b \\in \\mathbb{R} - \\{1\\}$.", "kind": "assumption", "ref": "one-to-one"},
+      {"text": "Then $\\dfrac{a}{a - 1} = \\dfrac{b}{b - 1}$.", "kind": "implication"},
+      {"text": "Cross-multiplying, $a(b - 1) = b(a - 1)$, so $ab - a = ab - b$.", "kind": "implication"},
+      {"text": "So $-a = -b$, that is, $a = b$. Thus $f$ is one-to-one.", "kind": "conclusion", "ref": "one-to-one"}
+    ],
+    "distractors": ["Let $y \\in \\mathbb{R}$ and solve $y = \\frac{x}{x-1}$ for $x$."]
+  },
+  {
+    "id": "square-not-injective", "chapter": 10, "section": "10.3", "technique": "counterexample",
+    "statement": "The function $f : \\mathbb{Z} \\to \\mathbb{Z}$ defined by $f(n) = n^2$ is not one-to-one.",
+    "steps": [
+      {"text": "Consider $1$ and $-1$ in $\\mathbb{Z}$.", "kind": "assumption"},
+      {"text": "We have $f(1) = 1$ and $f(-1) = 1$, so $f(1) = f(-1)$.", "kind": "implication"},
+      {"text": "But $1 \\ne -1$.", "kind": "implication"},
+      {"text": "So $f$ is not one-to-one.", "kind": "conclusion", "ref": "one-to-one"}
+    ],
+    "distractors": ["Since $f(2) = 4 \\ne 3$, $f$ is not one-to-one."]
+  },
+  {
+    "id": "double-not-onto", "chapter": 10, "section": "10.3", "technique": "contradiction",
+    "statement": "The function $f : \\mathbb{Z} \\to \\mathbb{Z}$ defined by $f(n) = 2n$ is not onto.",
+    "steps": [
+      {"text": "We show $1$ is not in the range of $f$.", "kind": "assumption", "ref": "function-range"},
+      {"text": "Assume, to the contrary, that $f(n) = 1$ for some $n \\in \\mathbb{Z}$.", "kind": "assumption", "ref": "proof-contradiction"},
+      {"text": "Then $2n = 1$, so $1$ is even.", "kind": "implication", "ref": "even"},
+      {"text": "This contradicts that $1$ is odd. So $1$ is not in the range, and $f$ is not onto.", "kind": "conclusion", "ref": "onto"}
+    ],
+    "distractors": ["Assume $f(a) = f(b)$; then $2a = 2b$, so $a = b$."]
+  },
+  {
+    "id": "composition-injective", "chapter": 10, "section": "10.5", "technique": "direct",
+    "statement": "Let $f : A \\to B$ and $g : B \\to C$ be one-to-one. Then $g \\circ f$ is one-to-one.",
+    "steps": [
+      {"text": "Assume $(g \\circ f)(a_1) = (g \\circ f)(a_2)$ for $a_1, a_2 \\in A$.", "kind": "assumption", "ref": "one-to-one"},
+      {"text": "Then $g(f(a_1)) = g(f(a_2))$.", "kind": "definition", "ref": "composition"},
+      {"text": "Since $g$ is one-to-one, $f(a_1) = f(a_2)$.", "kind": "implication", "ref": "one-to-one"},
+      {"text": "Since $f$ is one-to-one, $a_1 = a_2$.", "kind": "implication", "ref": "one-to-one"},
+      {"text": "Therefore $g \\circ f$ is one-to-one.", "kind": "conclusion", "ref": "one-to-one"}
+    ],
+    "distractors": ["Since $f$ is one-to-one, $g(a_1) = g(a_2)$."]
+  },
+  {
+    "id": "composition-surjective", "chapter": 10, "section": "10.5", "technique": "direct",
+    "statement": "Let $f : A \\to B$ and $g : B \\to C$ be onto. Then $g \\circ f$ is onto.",
+    "steps": [
+      {"text": "Let $c \\in C$.", "kind": "assumption"},
+      {"text": "Since $g$ is onto, there is $b \\in B$ with $g(b) = c$.", "kind": "definition", "ref": "onto"},
+      {"text": "Since $f$ is onto, there is $a \\in A$ with $f(a) = b$.", "kind": "definition", "ref": "onto"},
+      {"text": "Then $(g \\circ f)(a) = g(f(a)) = g(b) = c$.", "kind": "implication", "ref": "composition"},
+      {"text": "Therefore $g \\circ f$ is onto.", "kind": "conclusion", "ref": "onto"}
+    ],
+    "distractors": ["Let $a \\in A$. Then $(g \\circ f)(a) \\in C$."]
+  },
+  {
+    "id": "gf-injective-then-f", "chapter": 10, "section": "10.5", "technique": "direct",
+    "statement": "Let $f : A \\to B$ and $g : B \\to C$. If $g \\circ f$ is one-to-one, then $f$ is one-to-one.",
+    "steps": [
+      {"text": "Assume $g \\circ f$ is one-to-one.", "kind": "assumption"},
+      {"text": "Let $a_1, a_2 \\in A$ with $f(a_1) = f(a_2)$.", "kind": "assumption", "ref": "one-to-one"},
+      {"text": "Applying $g$, $g(f(a_1)) = g(f(a_2))$, that is, $(g \\circ f)(a_1) = (g \\circ f)(a_2)$.", "kind": "definition", "ref": "composition"},
+      {"text": "Since $g \\circ f$ is one-to-one, $a_1 = a_2$.", "kind": "implication", "ref": "one-to-one"},
+      {"text": "Therefore $f$ is one-to-one.", "kind": "conclusion", "ref": "one-to-one"}
+    ],
+    "distractors": ["Since $g$ is one-to-one, $f(a_1) = f(a_2)$."]
+  },
+  {
+    "id": "gf-surjective-then-g", "chapter": 10, "section": "10.5", "technique": "direct",
+    "statement": "Let $f : A \\to B$ and $g : B \\to C$. If $g \\circ f$ is onto, then $g$ is onto.",
+    "steps": [
+      {"text": "Assume $g \\circ f$ is onto, and let $c \\in C$.", "kind": "assumption"},
+      {"text": "Since $g \\circ f$ is onto, there is $a \\in A$ with $(g \\circ f)(a) = c$, that is, $g(f(a)) = c$.", "kind": "definition", "ref": "onto"},
+      {"text": "Let $b = f(a)$. Then $b \\in B$.", "kind": "implication"},
+      {"text": "And $g(b) = g(f(a)) = c$.", "kind": "implication", "ref": "composition"},
+      {"text": "Therefore $g$ is onto.", "kind": "conclusion", "ref": "onto"}
+    ],
+    "distractors": ["Since $f$ is onto, there is $a \\in A$ with $f(a) = c$."]
+  },
+  {
+    "id": "linear-inverse", "chapter": 10, "section": "10.6", "technique": "direct",
+    "statement": "For the bijection $f : \\mathbb{R} \\to \\mathbb{R}$ given by $f(x) = 3x - 5$, find $f^{-1}$.",
+    "steps": [
+      {"text": "Since $f$ is bijective, $f^{-1} : \\mathbb{R} \\to \\mathbb{R}$ exists.", "kind": "definition", "ref": "inverse-exists"},
+      {"text": "Let $y \\in \\mathbb{R}$. Then $f^{-1}(y) = x$ exactly when $f(x) = y$, that is, $3x - 5 = y$.", "kind": "definition", "ref": "inverse-function"},
+      {"text": "Solving for $x$, $x = \\frac{y + 5}{3}$.", "kind": "implication"},
+      {"text": "Therefore $f^{-1}(y) = \\frac{y + 5}{3}$ for every $y \\in \\mathbb{R}$.", "kind": "conclusion", "ref": "inverse-function"}
+    ],
+    "distractors": ["Therefore $f^{-1}(y) = \\frac{1}{3y - 5}$."]
+  }
+]

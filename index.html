@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof Practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try { const t = localStorage.getItem("proof-practice:theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/sortable.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main class="page">
+  <nav class="runhead" aria-label="Pages">
+    <a class="runhead-title" href="#">Proof Practice</a>
+    <span>
+      <a class="sc-link" href="#definitions" data-nav="definitions">definitions</a> &middot;
+      <a class="sc-link" href="#proofs" data-nav="proofs">proofs</a> &middot;
+      <button type="button" class="sc-link" id="theme-toggle" aria-label="Switch colour theme">dark</button>
+    </span>
+  </nav>
+
+  <p class="status" id="load-status" role="status">Loading…</p>
+
+  <!-- Farm HUD: shown on the practice screens -->
+  <div class="hud" id="farm-hud" hidden>
+    <span class="lemma" role="img" aria-label="Lemma the pig"></span>
+    <span class="hud-stats"></span>
+  </div>
+  <div class="toasts" id="farm-toasts" aria-live="polite"></div>
+  <div class="banner" id="farm-banner" role="status" hidden></div>
+
+  <!-- Home -->
+  <section id="view-home" class="view" hidden>
+    <header class="titleblock">
+      <h1>Proof Practice</h1>
+      <p class="subtitle">Definitions and proofs from <em>Mathematical Proofs</em>, chapters 1–6 and 9–10</p>
+    </header>
+
+    <div class="pen">
+      <div class="pen-yard"><span class="lemma" id="pen-pig" role="img" aria-label="Your pig"></span></div>
+      <div class="pen-talk">
+        <button type="button" class="pen-name" id="pen-name" title="Rename your pig">Lemma</button>
+        <p class="speech" id="pen-speech"></p>
+      </div>
+    </div>
+    <div class="farm-stats" id="farm-stats"></div>
+
+    <h2 class="section">Chapters</h2>
+    <p class="controls-row small"><button type="button" class="sc-link" id="ch-all">all</button> &middot;
+      <button type="button" class="sc-link" id="ch-none">none</button></p>
+    <ul class="chapter-list" id="chapter-list"></ul>
+
+    <h2 class="section">Practice</h2>
+    <div class="modes">
+      <a class="mode" href="#definitions">
+        <span class="mode-name">Definitions</span>
+        <span class="mode-desc">Match terms to their definitions, or definitions to their terms.</span>
+        <span class="mode-count" id="count-definitions"></span>
+      </a>
+      <a class="mode" href="#proofs">
+        <span class="mode-name">Proofs</span>
+        <span class="mode-desc">Drag premises, definitions and implications into the order the proof needs.</span>
+        <span class="mode-count" id="count-proofs"></span>
+      </a>
+    </div>
+    <h2 class="section">Today's chores</h2>
+    <ul class="chores" id="chore-list"></ul>
+
+    <h2 class="section">Barnyard</h2>
+    <p class="muted small-note">Each chapter's animal moves in once you've learned 70% of that chapter.</p>
+    <ul class="barnyard" id="barnyard"></ul>
+
+    <p class="fineprint">Progress is saved in this browser. Missed items come up more often.
+      <button type="button" class="sc-link" id="reset-progress">reset progress</button></p>
+  </section>
+
+  <!-- Definitions -->
+  <section id="view-definitions" class="view" hidden>
+    <header class="titleblock compact"><h1>Definitions</h1></header>
+    <div class="controls">
+      <p class="controls-row small">
+        <span role="group" aria-label="Format" id="def-format"></span>
+        <span class="bar" aria-hidden="true">|</span>
+        <span role="group" aria-label="Direction" id="def-direction"></span>
+      </p>
+    </div>
+    <p class="status" id="def-status" role="status"></p>
+
+    <div id="match" hidden>
+      <div class="match-grid">
+        <ol class="match-rows" id="match-rows"></ol>
+        <div class="bank-wrap">
+          <p class="bank-label">Answers</p>
+          <ul class="bank" id="match-bank" aria-label="Answers to place"></ul>
+        </div>
+      </div>
+      <p class="actions">
+        <button type="button" class="btn primary" id="match-check">Check</button>
+        <button type="button" class="btn" id="match-reveal">Show answers</button>
+        <button type="button" class="btn" id="match-next">New round</button>
+      </p>
+    </div>
+
+    <div id="quiz" hidden>
+      <p class="quiz-side" id="quiz-side"></p>
+      <div class="quiz-prompt" id="quiz-prompt"></div>
+      <ol class="choices" id="quiz-choices"></ol>
+      <p class="actions"><button type="button" class="btn primary" id="quiz-next" hidden>Next <kbd>Enter</kbd></button></p>
+    </div>
+  </section>
+
+  <!-- Proofs -->
+  <section id="view-proofs" class="view" hidden>
+    <div class="controls">
+      <p class="controls-row small">
+        <span role="group" aria-label="Difficulty" id="proof-difficulty"></span>
+        <span class="bar" aria-hidden="true">|</span>
+        <label>technique <select class="inline-field" id="proof-technique"></select></label>
+      </p>
+    </div>
+
+    <div class="theorem" id="theorem">
+      <p class="theorem-head"><strong>Theorem</strong> <span id="theorem-meta" class="muted"></span></p>
+      <p class="theorem-statement" id="theorem-statement"></p>
+    </div>
+
+    <div class="proof-grid">
+      <div>
+        <p class="bank-label"><em>Proof.</em> <span class="muted" id="proof-count"></span></p>
+        <ol class="steps" id="proof-list" aria-label="Your proof, in order"></ol>
+      </div>
+      <div class="bank-wrap">
+        <p class="bank-label">Steps</p>
+        <ul class="bank" id="proof-bank" aria-label="Steps to place"></ul>
+      </div>
+    </div>
+
+    <p class="status" id="proof-status" role="status"></p>
+    <div class="hint" id="proof-hint" hidden></div>
+    <p class="actions">
+      <button type="button" class="btn primary" id="proof-check">Check</button>
+      <button type="button" class="btn" id="proof-hint-btn">Hint</button>
+      <button type="button" class="btn" id="proof-clear">Clear</button>
+      <button type="button" class="btn" id="proof-show">Show proof</button>
+      <button type="button" class="btn" id="proof-next">Next proof</button>
+    </p>
+    <div class="solution" id="proof-solution" hidden></div>
+    <p class="fineprint">Drag steps into the proof, or click a step to move it. In the proof, <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> moves the focused step.</p>
+  </section>
+</main>
+</body>
+</html>

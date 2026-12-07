@@ -1,0 +1,62 @@
+{
+  "name": "proof-practice",
+  "productName": "Proof Practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice definitions and proof structure for an intro-to-proofs course.",
+  "author": "Hunter Parsons",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python -m http.server 8000",
+    "app": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "io.github.hunterp1729.proofpractice",
+    "productName": "Proof Practice",
+    "files": [
+      "electron/**",
+      "index.html",
+      "css/**",
+      "js/**",
+      "data/**",
+      "vendor/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": {
+        "target": "dmg",
+        "arch": [
+          "universal"
+        ]
+      },
+      "icon": "build/icon.png",
+      "identity": null,
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Education"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  }
+}

@@ -1,0 +1,63 @@
+# Builds the desktop installers when a version tag (v1.2.3) is pushed, then publishes
+# them together as one GitHub release. Run by hand from the Actions tab to just build.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+            files: dist/*.exe
+          - os: macos-latest
+            target: --mac
+            files: dist/*.dmg
+          - os: ubuntu-latest
+            target: --linux
+            files: dist/*.AppImage
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx electron-builder ${{ matrix.target }} --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" installers/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Proof Practice $GITHUB_REF_NAME" \
+            --notes "Download the installer for your computer below.
+
+          - **Windows:** \`Proof Practice Setup *.exe\`. Windows may say it protected your PC, because the app isn't code-signed. Click **More info**, then **Run anyway**.
+          - **Mac:** the \`.dmg\`. The app isn't signed, so right-click it and choose **Open** the first time.
+          - **Linux:** the \`.AppImage\`. Mark it executable, then run it."
