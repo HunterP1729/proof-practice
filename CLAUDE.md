@@ -2,7 +2,7 @@
 
 This is a static site (HTML, CSS and ES-module JS). It has no build step and no backend.
 
-- **Tests:** `node --test tests/`. Node lives at `C:\Program Files\nodejs`, which is not on the Bash PATH. The tests import `data/*.json` directly. Content mistakes fail `tests/content.test.js`, so run the tests after every content edit.
+- **Tests:** `node --test "tests/*.test.js"`. Node lives at `C:\Program Files\nodejs`, which is not on the Bash PATH. The tests import `data/*.json` directly. Content mistakes fail `tests/content.test.js`, so run the tests after every content edit.
 - **Preview:** `python -m http.server 8000`. ES modules don't load from `file://`.
 - **Logic and UI:** keep logic in the pure modules (`definitions.js`, `proofs.js`, `progress.js`, `tex.js`, `util.js`) so it stays testable. DOM code goes in `ui-*.js` and `app.js`.
 - **Globals:** KaTeX and SortableJS are vendored classic scripts. They load as globals (`katex`, `Sortable`) before the module runs.

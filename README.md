@@ -53,7 +53,7 @@ It is a static site with no build step. ES modules don't load from `file://`, so
 
 ```
 npm start        # python -m http.server 8000, then open http://localhost:8000
-npm test         # node --test tests/
+npm test         # node --test "tests/*.test.js"
 ```
 
 ## Content

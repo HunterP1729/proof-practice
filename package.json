@@ -8,7 +8,7 @@
   "type": "module",
   "main": "electron/main.js",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.js\"",
     "start": "python -m http.server 8000",
     "app": "electron .",
     "dist": "electron-builder --publish never"
