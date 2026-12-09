@@ -2,6 +2,20 @@
 
 A study app for an intro-to-proofs course that follows Chartrand, Polimeni & Zhang, *Mathematical Proofs: A Transition to Advanced Mathematics* (4th ed.), chapters 1–6 and 9–10.
 
+## Download
+
+**[Get the latest release](https://github.com/HunterP1729/proof-practice/releases/latest)** and pick the file for your computer:
+
+| Computer | File | First launch |
+| --- | --- | --- |
+| Windows | `Proof.Practice.Setup.x.y.z.exe` | The app isn't code-signed, so Windows shows "Windows protected your PC". Click **More info**, then **Run anyway**. |
+| Mac (Intel or Apple Silicon) | `Proof.Practice-x.y.z-universal.dmg` | Drag the app to Applications. The first time, right-click it and choose **Open**. If macOS says it's damaged, run `xattr -cr "/Applications/Proof Practice.app"` in Terminal. |
+| Linux | `Proof.Practice-x.y.z.AppImage` | Mark it executable (`chmod +x`), then run it. |
+
+The app works offline and saves your progress on your computer.
+
+![Proof Practice: ordering the steps of a proof, with Lemma the pig and the corn counter](docs/screenshot.png)
+
 - **Definitions.** Two formats:
   - **Match:** drag five answers into place next to five prompts.
   - **Quiz:** multiple choice, answered with the keys 1–4.
@@ -15,7 +29,7 @@ A study app for an intro-to-proofs course that follows Chartrand, Polimeni & Zha
     - **Normal:** adds wrong "distractor" steps.
     - **Hard:** distractors, and no labels.
 - Pick chapters on the home page and filter proofs by technique.
-- Progress stays in your browser. Items you miss come up more often.
+- Progress is saved on your computer. Items you miss come up more often.
 - **The farm.** Lemma, a black pixel pig, cheers you on.
   - Right answers earn **corn**, and answers in a row build a **combo** of up to ×3.
   - Corn raises your **farmer level**.
@@ -74,7 +88,7 @@ All content is in `data/` and can be edited by hand. `npm test` validates it.
 - `distractors` are wrong steps that get mixed into the bank.
 - `swappable` lists groups of step indices that may come in any order, such as `[[1, 2]]`.
 
-The text is my own wording of the standard definitions and of proofs written in the book's style. It is not copied from the textbook, so check it against your copy and lecture notes.
+This project isn't affiliated with the book's authors or publisher. The text is my own wording of the standard definitions and of proofs written in the book's style. It is not copied from the textbook, so check it against your copy and lecture notes.
 
 ## Layout
 
@@ -90,3 +104,7 @@ The text is my own wording of the standard definitions and of proofs written in 
 | `js/content.js` | Loads and validates `data/*.json`. |
 | `js/tex.js` | Turns `$…$` into KaTeX HTML. |
 | `vendor/` | KaTeX 0.16.11, SortableJS 1.15.3 and the Silkscreen and IBM Plex Mono fonts (OFL), so the app works offline. |
+
+## Licence
+
+The code is under the [MIT licence](LICENSE), © Hunter Parsons. The bundled libraries and fonts keep their own licences: KaTeX and SortableJS are MIT, and Silkscreen and IBM Plex Mono are under the SIL Open Font License. Their licence files are in `vendor/`.

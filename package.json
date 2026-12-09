@@ -55,6 +55,8 @@
       "category": "Education"
     }
   },
+  "license": "MIT",
+  "repository": "github:HunterP1729/proof-practice",
   "devDependencies": {
     "electron": "45.4.1",
     "electron-builder": "26.18.0"
